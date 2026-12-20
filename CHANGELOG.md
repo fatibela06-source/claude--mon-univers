@@ -90,3 +90,10 @@
 - Fixed drift: engine copies of the shared catalogue were out of sync with `assets/shared` (rule JSON-002).
 - Godot: piece origin is now the piece base in the factory actually used by the scene (v0.1.8.4 changelog claimed this but only changed the unused architectural factory); placement uses the surface normal; collidable outdoor ground added; smoke test asserts ground-level placement.
 - CI runs the quality gate and uploads its report. Engine execution (Godot headless, Unity EditMode, builds, devices) remains NOT RUN until real runs exist.
+
+
+## V0.1.9.1 — First real Godot 4.3 runs (CI + local)
+- First execution of Godot ever: the CI run on v0.1.9 exposed two parse errors (`prototype.gd:452` `delta`, `save_contract_smoke.gd:12` `ok`), which made the main scene unloadable; both fixed with explicit types.
+- Fixed `look_at` being called on a camera not yet in the tree (`prototype.gd`).
+- Godot exits 0 even after script parse errors, and a script error inside the async smoke test hung the job indefinitely. Added `tools/check_engine_log.py` (fails on SCRIPT/Parse/SMOKE errors, requires the PASS marker, ignores only the known dummy-renderer noise), a 60 s watchdog in the smoke test, `timeout` on every Godot CI step and `timeout-minutes: 15`.
+- `quality_gate.py` now runs Godot when `GODOT_BIN` or `godot` is available and derives PASS/FAIL from the log, not from the exit code. Unity, Android, iOS and devices remain NOT RUN.

@@ -9,7 +9,7 @@ func _initialize() -> void:
     var parsed = JSON.parse_string(file.get_as_text())
     var saver = load("res://scripts/local_build_save.gd").new()
     var normalized: Dictionary = saver.normalize_save(parsed)
-    var ok := normalized.schemaVersion == 4 and normalized.cellSize == 2.0
+    var ok: bool = normalized.schemaVersion == 4 and normalized.cellSize == 2.0
     ok = ok and normalized.items.size() == 2
     if ok:
         ok = normalized.items[0].gridPosition == [1,0,2]

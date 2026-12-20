@@ -186,8 +186,8 @@ func _build_camera() -> void:
     iso_camera = Camera3D.new()
     iso_camera.name = "IsometricCamera"
     iso_camera.position = avatar.global_position + Vector3(7.0,9.0,7.0)
-    iso_camera.look_at(avatar.global_position + Vector3(0,0.8,0), Vector3.UP)
     add_child(iso_camera)
+    iso_camera.look_at(avatar.global_position + Vector3(0,0.8,0), Vector3.UP)
     camera_rig.global_position = avatar.global_position + Vector3(0,1.5,0)
 
 func _build_ui() -> void:
@@ -449,7 +449,7 @@ func _unhandled_input(event: InputEvent) -> void:
                 touch_look_index = -1
     elif event is InputEventScreenDrag:
         if event.index == touch_move_index:
-            var delta := (event.position - touch_move_origin).limit_length(touch_move_radius)
+            var delta: Vector2 = (event.position - touch_move_origin).limit_length(touch_move_radius)
             move_axis = Vector2(delta.x / touch_move_radius, -delta.y / touch_move_radius)
         elif event.index == touch_look_index:
             yaw -= event.relative.x * 0.006

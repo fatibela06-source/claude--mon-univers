@@ -4,6 +4,10 @@ var failures: Array[String] = []
 var signal_count := 0
 
 func _initialize() -> void:
+    # Garde-fou : une erreur de script dans _run() ne doit jamais laisser la CI bloquée.
+    create_timer(60.0).timeout.connect(func() -> void:
+        push_error("SMOKE FAIL: watchdog 60 s (le test ne s'est pas terminé)")
+        quit(1))
     call_deferred("_run")
 
 func _check(condition: bool, message: String) -> void:

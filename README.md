@@ -46,3 +46,6 @@ Voir `docs/CONTRACT_ALIGNMENT_V0184.md`.
 - `tools/quality_gate.py` : tests + règles statiques + mutation smoke + baseline qui ne peut que s'améliorer. Voir `docs/CONTINUOUS_IMPROVEMENT.md`.
 - `docs/IMPROVEMENT_LOG.md` : journal des itérations mesurées.
 - Godot : pièces posées sur leur base, placement selon la normale de la surface, sol extérieur collisionnable.
+
+## V0.1.9.1 — Godot exécuté pour la première fois
+Import, smoke test de la scène et contrat de sauvegarde Godot 4.3 : PASS (local et CI). Unity, Android, iOS et appareils : NOT RUN. Voir `CHANGELOG.md`.

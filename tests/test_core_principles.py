@@ -80,6 +80,7 @@ def test_cp11_no_engine_declared_winner_without_measurements():
 
 
 def test_cp12_engine_runs_are_not_presumed(monkeypatch):
+    monkeypatch.delenv("GODOT_BIN", raising=False)
     monkeypatch.setattr(shutil, "which", lambda name: None)
     assert set(quality_gate.engine_status().values()) == {"NOT RUN"}
 

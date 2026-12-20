@@ -4,7 +4,7 @@ Généré le 2026-12-20.
 
 | Mesure | Valeur |
 |---|---|
-| Tests Python réussis | 118 |
+| Tests Python réussis | 121 |
 | Tests en échec | 0 |
 | Défauts statiques | 0 |
 | Règles statiques actives | 20 |
@@ -15,6 +15,7 @@ Généré le 2026-12-20.
 
 | Étape | Statut |
 |---|---|
+| godot_import | NOT RUN |
 | godot_headless | NOT RUN |
 | godot_save_contract | NOT RUN |
 | unity_editmode | NOT RUN |

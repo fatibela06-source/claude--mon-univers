@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -42,16 +43,29 @@ def run_pytest() -> dict:
 
 
 def engine_status() -> dict:
-    """Honnêteté de validation : NOT RUN tant que le moteur n'a pas réellement exécuté ses tests."""
-    status = {"godot_headless": "NOT RUN", "godot_save_contract": "NOT RUN", "unity_editmode": "NOT RUN",
-              "android_build": "NOT RUN", "ios_build": "NOT RUN", "device_benchmark": "NOT RUN"}
-    godot = shutil.which("godot") or shutil.which("godot4")
+    """Honnêteté de validation : NOT RUN tant que le moteur n'a pas réellement exécuté ses tests.
+
+    Godot sort avec le code 0 même après une erreur d'analyse : le statut vient du journal
+    (tools/check_engine_log.py) et jamais du seul code de sortie.
+    """
+    status = {"godot_import": "NOT RUN", "godot_headless": "NOT RUN", "godot_save_contract": "NOT RUN",
+              "unity_editmode": "NOT RUN", "android_build": "NOT RUN", "ios_build": "NOT RUN",
+              "device_benchmark": "NOT RUN"}
+    godot = os.environ.get("GODOT_BIN") or shutil.which("godot") or shutil.which("godot4")
     if godot:
-        for key, script in (("godot_headless", "res://tests/headless_smoke.gd"),
-                            ("godot_save_contract", "res://tests/save_contract_smoke.gd")):
-            proc = subprocess.run([godot, "--headless", "--path", str(ROOT / "godot"), "--script", script],
-                                  capture_output=True, text=True, timeout=300)
-            status[key] = "PASS" if proc.returncode == 0 else "FAIL"
+        from tools import check_engine_log
+        runs = (("godot_import", ["--headless", "--path", str(ROOT / "godot"), "--editor", "--quit"], None),
+                ("godot_headless", ["--headless", "--path", str(ROOT / "godot"), "--script",
+                                    "res://tests/headless_smoke.gd"], "smoke test: PASS"),
+                ("godot_save_contract", ["--headless", "--path", str(ROOT / "godot"), "--script",
+                                         "res://tests/save_contract_smoke.gd"], "contract: PASS"))
+        for key, args, marker in runs:
+            try:
+                proc = subprocess.run([godot] + args, capture_output=True, text=True, timeout=180)
+                log = proc.stdout + proc.stderr
+                status[key] = "PASS" if proc.returncode == 0 and not check_engine_log.analyze(log, marker) else "FAIL"
+            except subprocess.TimeoutExpired:
+                status[key] = "FAIL"
     return status
 
 

@@ -38,6 +38,7 @@ jobs:
   godot:
     name: Godot 4.3 import and vertical-slice smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Install Godot 4.3
@@ -51,13 +52,20 @@ jobs:
       - name: Import and parse project
         run: |
           mkdir -p artifacts
-          set -o pipefail
-          /tmp/godot/Godot_v4.3-stable_linux.x86_64 --headless --path godot --editor --quit 2>&1 | tee artifacts/godot-import.log
+          timeout 180 /tmp/godot/Godot_v4.3-stable_linux.x86_64 --headless --path godot --editor --quit > artifacts/godot-import.log 2>&1 || true
+          cat artifacts/godot-import.log
+          # Godot sort avec le code 0 même après une erreur d'analyse : on lit le journal.
+          python3 tools/check_engine_log.py artifacts/godot-import.log
       - name: Execute vertical-slice smoke test
         run: |
-          set -o pipefail
-          /tmp/godot/Godot_v4.3-stable_linux.x86_64 --headless --path godot --script res://tests/headless_smoke.gd 2>&1 | tee artifacts/godot-smoke.log
-          /tmp/godot/Godot_v4.3-stable_linux.x86_64 --headless --path godot --script res://tests/save_contract_smoke.gd 2>&1 | tee artifacts/godot-save-contract.log
+          timeout 120 /tmp/godot/Godot_v4.3-stable_linux.x86_64 --headless --path godot --script res://tests/headless_smoke.gd > artifacts/godot-smoke.log 2>&1 || true
+          cat artifacts/godot-smoke.log
+          python3 tools/check_engine_log.py artifacts/godot-smoke.log "smoke test: PASS"
+      - name: Execute save contract smoke test
+        run: |
+          timeout 60 /tmp/godot/Godot_v4.3-stable_linux.x86_64 --headless --path godot --script res://tests/save_contract_smoke.gd > artifacts/godot-save-contract.log 2>&1 || true
+          cat artifacts/godot-save-contract.log
+          python3 tools/check_engine_log.py artifacts/godot-save-contract.log "contract: PASS"
       - name: Upload Godot evidence
         if: always()
         uses: actions/upload-artifact@v4
