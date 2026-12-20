@@ -1,0 +1,21 @@
+{
+  "logical_actions": {
+    "up": {
+      "physical_key": "KEY_W",
+      "printed_key": "Z on AZERTY, W on QWERTY"
+    },
+    "left": {
+      "physical_key": "KEY_A",
+      "printed_key": "Q on AZERTY, A on QWERTY"
+    },
+    "down": {
+      "physical_key": "KEY_S",
+      "printed_key": "S"
+    },
+    "right": {
+      "physical_key": "KEY_D",
+      "printed_key": "D"
+    }
+  },
+  "fallback": "arrow_keys"
+}

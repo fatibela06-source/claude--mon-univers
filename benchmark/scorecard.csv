@@ -1,0 +1,11 @@
+criterion,weight,unity_rating_0_to_5,godot_rating_0_to_5,unity_weighted_points,godot_weighted_points,notes
+Performance mobile,30,,,,,
+Construction libre,15,,,,,
+Qualite visuelle,10,,,,,
+Commandes tactiles et camera,10,,,,,
+Multijoueur et securite,10,,,,,
+Pipeline mobile,10,,,,,
+Productivite,5,,,,,
+Sauvegarde,5,,,,,
+Taille et consommation,5,,,,,
+TOTAL_SUR_100,100,,,,,Formule: somme(note*poids)/5

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 4,
+  "cellSize": 2.0,
+  "items": [
+    {
+      "pieceId": "wall_door",
+      "gridPosition": [
+        1,
+        0,
+        2
+      ],
+      "scaleMultiplier": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quarterTurns": 1
+    },
+    {
+      "pieceId": "floor",
+      "gridPosition": [
+        1,
+        0,
+        3
+      ],
+      "scaleMultiplier": [
+        1.25,
+        1.0,
+        1.0
+      ],
+      "quarterTurns": 0
+    }
+  ]
+}

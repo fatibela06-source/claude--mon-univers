@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 3,
+  "cellSize": 2.0,
+  "items": [
+    {
+      "pieceId": "wall_door",
+      "gridPosition": [
+        1,
+        0,
+        2
+      ],
+      "worldScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quarterTurns": 1
+    }
+  ]
+}

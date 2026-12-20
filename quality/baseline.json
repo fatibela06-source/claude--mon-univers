@@ -1,0 +1,8 @@
+{
+  "tests_passed": 118,
+  "mutation_score": 1.0,
+  "static_rules": 20,
+  "mutants_total": 19,
+  "tests_failed": 0,
+  "static_findings": 0
+}

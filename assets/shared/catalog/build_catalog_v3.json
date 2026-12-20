@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 4,
+  "cellSize": 2.0,
+  "rotationConvention": "positive_y_quarter_turn_engine_native",
+  "bounds": {
+    "min": [
+      -12,
+      0,
+      -12
+    ],
+    "max": [
+      12,
+      8,
+      12
+    ]
+  },
+  "pieces": {
+    "wall": {
+      "kind": "structure",
+      "size": [
+        2.0,
+        2.6,
+        0.25
+      ],
+      "support": "ground_or_floor"
+    },
+    "wall_door": {
+      "kind": "structure_opening",
+      "size": [
+        2.0,
+        2.6,
+        0.25
+      ],
+      "opening": "door",
+      "support": "ground_or_floor"
+    },
+    "wall_window": {
+      "kind": "structure_opening",
+      "size": [
+        2.0,
+        2.6,
+        0.25
+      ],
+      "opening": "window",
+      "support": "ground_or_floor"
+    },
+    "floor": {
+      "kind": "structure",
+      "size": [
+        2.0,
+        0.18,
+        2.0
+      ],
+      "support": "ground_or_floor"
+    },
+    "stair": {
+      "kind": "structure",
+      "size": [
+        2.0,
+        2.6,
+        2.0
+      ],
+      "support": "floor"
+    },
+    "door": {
+      "kind": "detail",
+      "size": [
+        1.0,
+        2.2,
+        0.12
+      ],
+      "support": "wall_door"
+    },
+    "window": {
+      "kind": "detail",
+      "size": [
+        1.2,
+        1.1,
+        0.12
+      ],
+      "support": "wall_window"
+    },
+    "furniture": {
+      "kind": "furniture",
+      "size": [
+        1.2,
+        0.8,
+        0.8
+      ],
+      "support": "floor"
+    },
+    "block": {
+      "kind": "generic",
+      "size": [
+        2.0,
+        1.0,
+        2.0
+      ],
+      "support": "any"
+    },
+    "roof_flat": {
+      "kind": "structure",
+      "size": [
+        2.0,
+        0.25,
+        2.0
+      ],
+      "support": "wall_or_floor"
+    },
+    "roof_slope": {
+      "kind": "structure",
+      "size": [
+        2.0,
+        1.0,
+        2.0
+      ],
+      "support": "wall_or_floor"
+    },
+    "balcony_floor": {
+      "kind": "structure",
+      "size": [
+        2.0,
+        0.18,
+        2.0
+      ],
+      "support": "wall_or_floor"
+    },
+    "railing": {
+      "kind": "detail",
+      "size": [
+        2.0,
+        1.0,
+        0.12
+      ],
+      "support": "balcony_floor"
+    }
+  },
+  "placementRules": {
+    "overlap": "oriented_grid_footprint",
+    "doorway": "wall_door_is_passable_when_open",
+    "stairs": "walkable_placeholder_steps",
+    "levels": "grid_y_with_floor_support",
+    "boundary": "inclusive_min_max"
+  },
+  "coordinateContract": {
+    "grid": "right-handed logical integer grid (x,y,z)",
+    "rotation": "quarterTurns are stored as integer steps; each engine applies its native positive-Y transform",
+    "unity": "positive Y quarter-turn is clockwise when viewed from above",
+    "godot": "positive Y quarter-turn is counter-clockwise when viewed from above",
+    "crossEngine": "to preserve the same world layout, convert Z sign at the engine import/export boundary; never reinterpret the stored quarterTurns label as a shared clockwise direction"
+  }
+}

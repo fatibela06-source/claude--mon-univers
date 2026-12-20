@@ -1,0 +1,21 @@
+# Shared
+.DS_Store
+*.log
+*.tmp
+benchmark/raw/*.csv
+!benchmark/raw/measurements.csv
+# Unity
+unity/Library/
+unity/Temp/
+unity/Obj/
+unity/Build/
+unity/Builds/
+unity/Logs/
+unity/UserSettings/
+# Godot
+godot/.godot/
+godot/export.cfg
+godot/export_presets.cfg
+# IDE
+.vscode/
+.idea/
