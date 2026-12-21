@@ -1,0 +1,21 @@
+name: Unity — demande de fichier d'activation (.alf)
+
+# À lancer à la main (Actions → ce workflow → Run workflow).
+# Le .alf DOIT être produit par ce conteneur : une licence générée depuis un autre poste
+# (Unity Hub, autre machine) est liée à cette machine et sera refusée par la CI.
+on:
+  workflow_dispatch:
+
+jobs:
+  request-alf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: game-ci/unity-request-activation-file@v2
+        id: alf
+        with:
+          unityVersion: 2022.3.62f1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Unity-activation-file
+          path: ${{ steps.alf.outputs.filePath }}
